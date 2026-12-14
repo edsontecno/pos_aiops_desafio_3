@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-news
+  namespace: acme-dev
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: acme-dev
+    app.kubernetes.io/part-of: acme
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: metacortex/owner
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: acme-dev
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP

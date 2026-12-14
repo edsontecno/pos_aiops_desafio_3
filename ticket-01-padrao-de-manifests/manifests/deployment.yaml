@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-news
+  namespace: acme-dev
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: acme-dev
+    app.kubernetes.io/part-of: acme
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: metacortex/owner
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kube-news
+      app.kubernetes.io/instance: acme-dev
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kube-news
+        app.kubernetes.io/instance: acme-dev
+        app.kubernetes.io/part-of: acme
+        app.kubernetes.io/managed-by: platform
+    spec:
+      serviceAccountName: kube-news
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kube-news
+          image: registry.metacortex.io/acme/kube-news:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: DB_DATABASE
+              value: "kubedevnews"
+            - name: DB_HOST
+              value: "a-confirmar-host-do-banco"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_SSL_REQUIRE
+              value: "false"
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: kube-news-db
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kube-news-db
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
