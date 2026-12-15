@@ -1,0 +1,102 @@
+{
+  "host": {
+    "endereco": "172.21.0.2",
+    "hostname": "vm-teste-01",
+    "coletado_em": "2026-12-15T13:54:32Z"
+  },
+  "inventario": {
+    "so": {
+      "distribuicao": "ubuntu",
+      "versao": "22.04.5"
+    },
+    "kernel": {
+      "versao": "6.15.5-061505-generic"
+    },
+    "servicos": null,
+    "swap": {
+      "habilitado": false,
+      "tamanho": null
+    },
+    "portas_em_escuta": [
+      {
+        "porta": 60415,
+        "bind": "127.0.0.11",
+        "processo": ""
+      },
+      {
+        "porta": 46781,
+        "bind": "127.0.0.11",
+        "processo": ""
+      },
+      {
+        "porta": 22,
+        "bind": "0.0.0.0",
+        "processo": ""
+      },
+      {
+        "porta": 22,
+        "bind": "::",
+        "processo": ""
+      }
+    ],
+    "chaves_ssh": [
+      {
+        "identificacao": "teste-auditoria@local"
+      }
+    ],
+    "ssh": {
+      "login_de_root": null
+    },
+    "ntp": {
+      "sincronizado": null,
+      "mecanismo": null
+    }
+  },
+  "conformidade": [
+    {
+      "regra": "servicos.ativos",
+      "esperado": "ssh ativo, containerd ativo, node_exporter ativo, chrony ativo",
+      "encontrado": null,
+      "veredito": "nao_verificado",
+      "motivo": "comando de leitura ausente no host"
+    },
+    {
+      "regra": "servicos.proibidos",
+      "esperado": "telnet.socket inativo, rpcbind.socket inativo",
+      "encontrado": null,
+      "veredito": "nao_verificado",
+      "motivo": "comando de leitura ausente no host"
+    },
+    {
+      "regra": "chaves_ssh.emitidas_por",
+      "esperado": "metacortex-platform",
+      "encontrado": "teste-auditoria@local",
+      "veredito": "desvio",
+      "severidade": "critico"
+    },
+    {
+      "regra": "ssh.login_de_root",
+      "esperado": false,
+      "encontrado": null,
+      "veredito": "nao_verificado",
+      "motivo": "saída da leitura ilegível"
+    },
+    {
+      "regra": "ntp.sincronizado",
+      "esperado": true,
+      "encontrado": null,
+      "veredito": "nao_verificado",
+      "motivo": "comando de leitura ausente no host"
+    }
+  ],
+  "resumo": {
+    "conforme": 6,
+    "desvio": 1,
+    "nao_verificado": 4,
+    "por_severidade": {
+      "critico": 1,
+      "alto": 0,
+      "medio": 0
+    }
+  }
+}

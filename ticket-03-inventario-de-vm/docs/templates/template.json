@@ -1,0 +1,24 @@
+{
+    "host": {"endereco": "10.42.7.14", "hostname": "construct-node-14",
+             "coletado_em": "2026-08-12T09:14:02Z"},
+    "inventario": {
+      "so": {"distribuicao": "ubuntu", "versao": "22.04.4"},
+      "kernel": {"versao": "5.15.0-118-generic"},
+      "servicos": [{"nome": "ssh.service", "tipo": "service", "estado": "active"}],
+      "swap": {"habilitado": true, "tamanho": "4G"},
+      "portas_em_escuta": [{"porta": 9100, "bind": "0.0.0.0",
+                            "processo": "node_exporter"}],
+      "chaves_ssh": [{"identificacao": "platform@metacortex-platform"}],
+      "ssh": {"login_de_root": null},
+      "ntp": {"sincronizado": true, "mecanismo": "systemd-timesyncd"}
+    },
+    "conformidade": [
+      {"regra": "kernel.versao_minima", "esperado": "6.5",
+       "encontrado": "5.15.0-118-generic", "veredito": "desvio", "severidade": "medio"},
+      {"regra": "ssh.login_de_root", "esperado": false,
+       "encontrado": null, "veredito": "nao_verificado",
+       "motivo": "exige privilegio que o usuario da coleta nao tem"}
+    ],
+    "resumo": {"conforme": 4, "desvio": 4, "nao_verificado": 1,
+               "por_severidade": {"critico": 2, "alto": 1, "medio": 1}}
+  }

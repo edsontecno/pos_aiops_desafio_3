@@ -1,0 +1,5 @@
+services:
+  vm-teste:
+    build: .
+    container_name: vm-teste-auditoria
+    hostname: vm-teste-01

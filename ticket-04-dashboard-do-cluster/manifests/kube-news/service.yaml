@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-news
+  namespace: kube-news-dev
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: kube-news-dev
+    app.kubernetes.io/part-of: kube-news
+    app.kubernetes.io/managed-by: platform
+spec:
+  selector:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: kube-news-dev
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
