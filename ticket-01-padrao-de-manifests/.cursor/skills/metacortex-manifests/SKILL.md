@@ -39,7 +39,7 @@ Não duplique achados: se o Trivy reportar `KSV-0020`/`KSV-0105` junto com a reg
 ### Passo 2: Conferir regras que dependem do código do projeto
 
 - **Se o caminho do projeto foi informado:** inspecione o código-fonte, `Dockerfile` e arquivos de configuração para verificar:
-  - **2.2:** os paths de `readinessProbe` e `livenessProbe` existem na aplicação? A `livenessProbe` evita checar banco de dados?
+  - **2.2:** os paths de `readinessProbe` e `livenessProbe` existem na aplicação (e, quando as probes estiverem ausentes no manifest, abrir o código do projeto para propor as rotas reais e a porta para `readinessProbe` e `livenessProbe`)? A `livenessProbe` evita checar banco de dados?
   - **2.6:** é um worker com processamento longo que trata `SIGTERM`? O `terminationGracePeriodSeconds` é compatível?
   - **3.2:** a aplicação escreve em disco (logs, tmp, cache, uploads)? Há `emptyDir` montado nesses caminhos?
   - **3.4:** a aplicação usa a API do Kubernetes? Se não, `automountServiceAccountToken: false` é obrigatório.

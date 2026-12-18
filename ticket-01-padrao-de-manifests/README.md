@@ -37,7 +37,7 @@ Manifests gerados para o componente `kube-news` no namespace `acme-dev`, com rel
 Relatório completo de conformidade dos manifests de `NyxAPI` / `nyx-api` em `nyx-prod`:
 
 - **Estado final:** `REPROVADO`
-- **Contagem:** **26 bloqueios** (2 `proibido`, 24 `obrigatorio`) | **3 avisos** (`recomendado`) | **6 itens `a confirmar`** (código-fonte do projeto não informado)
+- **Contagem:** **26 bloqueios** (2 `proibido`, 24 `obrigatorio`) | **3 avisos** (`recomendado`) | **5 itens `a confirmar`** (regra `2.2` resolvida a partir do código do `kube-news`: `readinessProbe` em `/ready` e `livenessProbe` em `/health` na porta `8080`)
 - **Principais violações:** `metadata.name` fora de kebab-case (`NyxAPI`), ausência dos 4 rótulos obrigatórios, seletor do `Service` incompatível com o pod, ausência de `requests`/`limits`, probes ausentes, `replicas: 1` e ausência de estratégia `RollingUpdate` em `prod`, uso da tag `:latest`, `securityContext` ausente, `DATABASE_URL` com credencial em texto puro e `automountServiceAccountToken` não definido como `false`.
 
 ---
